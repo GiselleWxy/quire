@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quire · The Folding Table</title>
+<link rel="stylesheet" href="press.css">
+<header><b><svg width="40" height="31" viewBox="0 0 40 31" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m2 2 18 5 18-5v21l-18 5-18-5Z M20 7v21M2 6l18 5 18-5M2 10l18 5 18-5"/></g></svg> Snowbound Press</b><span id="edition"></span><button id="lang"></button></header>
+<main>
+<section class="lead">
+<div><h1>Quire<span>.</span></h1><p id="desc"></p></div>
+<form id="job">
+<label><span id="pLabel"></span><input inputmode="numeric" value="19" id="pages" aria-describedby="status"></label>
+<label><span id="lLabel"></span><input inputmode="numeric" value="3" id="limit" aria-describedby="status"></label>
+<label><span id="bLabel"></span><select id="binding"><option value="L" id="left"></option><option value="R" id="right"></option></select></label>
+<button id="make" class="ink"></button>
+</form></section>
+<div class="status"><strong id="status" role="status"></strong><span id="stats"></span></div>
+<div class="workspace">
+<section class="proof">
+<div class="bar"><h2 id="stack"></h2><button id="swap"></button></div>
+<label for="rows" id="slugs"></label>
+<textarea id="rows" rows="8" autocomplete="off" spellcheck="false" autocapitalize="off" wrap="off"></textarea>
+<div class="tools"><button id="check" class="ink"></button><button id="save"></button></div>
+<p id="hint"></p>
+</section>
+<section class="inspection">
+<div class="bar"><h2 id="ref"></h2><nav><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></nav></div>
+<div class="faces" id="faces"></div>
+<div class="bar"><h2 id="folded"></h2><small id="range"></small></div>
+<div id="sequence"></div>
+<div class="tools"><button id="problem"></button><button id="print"></button></div>
+</section>
+</div>
+<section id="all"></section>
+<footer><span id="footer"></span><b>❦</b> 01 / 01</footer>
+</main>
+<script src="fold.js"></script>
+<script src="table.js"></script>
+</html>
