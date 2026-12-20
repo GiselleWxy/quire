@@ -7,7 +7,7 @@ Seventeen pages, folded in fours, a limit of three sheets per gathering. Where d
 
 ### Try the built version
 
-[Download Quire.html](https://github.com/GiselleWxy/quire/raw/refs/heads/main/Quire.html) and open it directly in a modern browser. English and Chinese are built in. The sample has 19 pages and a three-sheet limit. Select **Plant an error**, then **Next mismatch**. The first sheet now has two reversed panels. The diagram marks them red. Use **Rebuild plan** to restore the job. The first two page buttons at the bottom locate the same piece of paper. Turn that sheet over its short edge to check the second page. **Print checklist** produces a line for each physical sheet.
+[Download the build (.zip)](https://codeload.github.com/GiselleWxy/quire/zip/refs/heads/main), unzip it and open **Quire.html** in a modern browser. The HTML file works on its own. English and Chinese are built in. The sample has 19 pages and a three-sheet limit. Select **Plant an error**, then **Next mismatch**. The first sheet now has two reversed panels. The diagram marks them red. Use **Rebuild plan** to restore the job. The first two page buttons at the bottom locate the same piece of paper. Turn that sheet over its short edge to check the second page. **Print checklist** produces a line for each physical sheet.
 
 Change a number in the left pane or paste your own proof, then select **Check proof**. Changing parameters invalidates the previous result. Rebuilding replaces the text. Saving exports the canonical plan for a verified stack.
 
@@ -37,6 +37,21 @@ A clean proof exits 0. Well-formed but misplaced faces exit 1 with JSON addresse
 
 See [SPEC.md](SPEC.md) for exact syntax and limits. For a worst-case job there are 2,048 rows. Each signature spans at most 128 pages, bounding the cost of inserting at the head. Proof text is limited to 65,536 UTF-16 units after decoding. The CLI reads UTF-8 in chunks. The web form uses the browser's text-field newline normalization. The library and CLI enforce the interchange grammar. Parameters are validated as received by the program.
 
+### A two-sheet check by hand
+
+For eight pages bound on the left, the cover sits next to the back cover. A row lists front left, front right, back left and back right. The outer sheet comes first.
+
+```text
+8 1 2 7
+6 3 4 5
+```
+
+Folding the inner sheet gives 3, 4, 5, 6. The outer sheet contributes 1 and 2 at the front and 7 and 8 at the back. Swap the first two numbers in row one and every page still appears exactly once. The proof catches the swap at both ends of the book. Reproduce that defect in a POSIX shell with this command.
+
+```sh
+printf '1 8 2 7\n6 3 4 5\n' | node quire.cjs check 8 2 L
+```
+
 ### Evidence and bounds
 
 The suite checks all 262,144 size/limit pairs for minimality and balancing. It independently compares all 40,320 permutations of an eight-page specimen against known physical addresses. Additional tests cover short, padded and maximal books in both directions, altered blanks, duplicate pages, oversized input, confusable digits, separators, control characters, coordinate reporting, exported CLI status and malformed arguments. A perfect fold cannot tell which way up a printer fed the stock. Run a single-sheet proof. Quire deals in page numbers and never reads the actual artwork.
@@ -50,7 +65,7 @@ The suite checks all 262,144 size/limit pairs for minimality and balancing. It i
 
 ### Development record
 
-This repository was uploaded through GitHub’s web interface. The original local commits are preserved in `Quire-history.bundle`. To inspect the build sequence, run the following from the repository root.
+This repository was uploaded through GitHub’s web interface. The original six local commits are preserved in `Quire-history.bundle`. To inspect the build sequence, run the following from the repository root.
 
 ```sh
 git clone Quire-history.bundle quire-history
